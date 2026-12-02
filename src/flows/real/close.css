@@ -1,0 +1,3 @@
+.close__group { display: grid; gap: var(--space-3); }
+.close__group + .screen__eyebrow { margin-top: var(--space-4); }
+.close__link { display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }

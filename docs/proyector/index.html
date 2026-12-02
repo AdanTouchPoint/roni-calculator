@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RONI · Proyector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="video-pane" aria-label="Video de RONI">
+      <video id="loop" src="../video/roni-loop.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </section>
+
+    <aside class="qr-pane" aria-label="Códigos QR">
+      <img class="logo" src="logo-br.png" alt="Business Republic">
+
+      <figure class="qr-card">
+        <figcaption>
+          <span class="kicker">Escanea y prueba</span>
+          <strong>Demo de RONI</strong>
+        </figcaption>
+        <img src="qr-demo.png" alt="QR para abrir la demo de RONI">
+      </figure>
+
+      <figure class="qr-card">
+        <figcaption>
+          <span class="kicker">Escanea y responde</span>
+          <strong>¿Cuánto vale tu red profesional?</strong>
+        </figcaption>
+        <img src="qr-encuesta.png" alt="QR de la encuesta ¿Cuánto vale tu red profesional?">
+      </figure>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

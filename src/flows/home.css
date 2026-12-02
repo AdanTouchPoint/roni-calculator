@@ -1,0 +1,53 @@
+.home { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: calc(100dvh - 2 * var(--space-4)); padding: var(--space-2) 0 var(--space-4); }
+.home__top { display: flex; align-items: center; min-height: var(--tap-min); }
+.home__logo { display: block; width: auto; }
+
+.home__hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); margin-top: var(--space-6); }
+.home__title { margin: var(--space-2) 0 0; font-size: clamp(5rem, 27vw, 8.5rem); line-height: 0.88; font-weight: 800; letter-spacing: -0.05em; }
+.home__subtitle { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.home__lead { margin: var(--space-1) 0 0; max-width: 36ch; font-size: 1.05rem; line-height: 1.5; color: var(--color-text-muted); text-wrap: pretty; }
+.home__lead em { font-style: normal; color: var(--color-accent); }
+
+/* La red ilumina el fondo: en teléfono queda detrás del título, en pantallas grandes es la segunda columna */
+/* Fondo a pantalla completa, sin el padding de la columna. Fijo respecto a la ventana: lo que sobresale no genera scroll horizontal. */
+.home__art { position: fixed; z-index: -1; top: 0; left: 22vw; width: 110vw; opacity: 0.32; pointer-events: none; }
+
+.home__options { display: grid; gap: var(--space-4); margin-top: auto; padding-top: var(--space-6); }
+.home__card { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-4); row-gap: var(--space-2); align-items: start; min-height: 0; padding: var(--space-4) var(--space-6); text-align: left; border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: inset 0 1px 0 var(--color-highlight); color: var(--color-text); cursor: pointer; touch-action: manipulation; transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast), box-shadow var(--dur-base) var(--ease-out); }
+.home__card--primary { background: var(--gradient-brand); border-color: var(--color-control-border); }
+.home__card-index { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--color-text-muted); }
+.home__card--primary .home__card-index { color: var(--color-card-muted); }
+.home__card-title { grid-column: 1; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.home__card--primary .home__card-title { color: var(--color-accent); }
+.home__card-text { grid-column: 1; font-size: 0.95rem; line-height: 1.45; color: var(--color-text-muted); }
+.home__card--primary .home__card-text { color: var(--color-card-text); }
+.home__card-go { grid-column: 2; grid-row: 2 / span 2; align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); transition: transform var(--dur-base) var(--ease-out); }
+
+/* Opción secundaria: más baja, sin relleno y con la flecha en contorno, para que el amarillo y el peso visual queden en la principal */
+.home__card--secondary { grid-template-columns: auto 1fr auto; grid-template-areas: "idx title go" "text text go"; align-items: center; column-gap: var(--space-2); row-gap: 0; min-height: var(--tap-min); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--color-glass); }
+.home__card--secondary .home__card-index { grid-area: idx; }
+.home__card--secondary .home__card-title { grid-area: title; }
+.home__card--secondary .home__card-text { grid-area: text; }
+.home__card--secondary .home__card-go { grid-area: go; margin-left: var(--space-2); }
+.home__card--secondary .home__card-index { font-size: 0.65rem; }
+.home__card--secondary .home__card-title { font-size: 0.95rem; line-height: 1.2; }
+.home__card--secondary .home__card-text { font-size: 0.8rem; line-height: 1.3; }
+.home__card--secondary .home__card-go { width: 26px; height: 26px; background: transparent; border: 1.5px solid var(--color-control-border); color: var(--color-text); }
+.home__card--secondary .home__card-go svg { width: 13px; height: 13px; }
+
+@media (hover: hover) {
+  .home__card:hover { transform: translateY(-3px); border-color: var(--color-accent); box-shadow: var(--shadow-card), inset 0 1px 0 var(--color-highlight); }
+  .home__card:hover .home__card-go { transform: translateX(4px); }
+}
+.home__card:active { transform: scale(0.99); }
+
+@media (min-width: 900px) {
+  .app:has(.home) { max-width: 1120px; padding: var(--space-6) var(--space-8); }
+  .home { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-rows: auto 1fr auto; column-gap: var(--space-12); min-height: calc(100dvh - 3 * var(--space-6)); }
+  .home__top { grid-column: 1 / -1; }
+  .home__hero { grid-column: 1; align-self: center; margin-top: 0; }
+  .home__title { font-size: clamp(7rem, 12vw, 10rem); }
+  .home__lead { font-size: 1.25rem; max-width: 34ch; }
+  .home__art { position: static; z-index: auto; grid-column: 2; grid-row: 2; align-self: center; width: 100%; opacity: 1; }
+  .home__options { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: end; margin-top: 0; padding-top: var(--space-6); }
+}

@@ -1,0 +1,11 @@
+SPEC.md
+tasks/
+.archify/
+node_modules/
+dist/
+.vercel/
+test-results/
+playwright-report/
+*.local
+.DS_Store
+docs/deploy.md

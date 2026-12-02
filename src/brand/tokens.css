@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+/*
+ * Único lugar donde viven colores literales (scripts/check-colors.mjs lo verifica).
+ * Paleta oficial de Business Republic; los tokens semánticos de abajo son los
+ * que usa la app. Para cambiar la marca, edita solo este archivo.
+ *
+ * Lenguaje visual: el mismo que businessrepublicmatch.com — Deep Blue de fondo,
+ * amarillo acento solo sobre oscuro, rejilla tenue y brillos suaves.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Marca */
+  --br-white: #ffffff;
+  --br-deep-blue: #0a1a28;
+  --br-accent: #c8ff00; /* leído del logo oficial (la captura de la paleta trae un código con errata) */
+  --br-indigo: #4556b4; /* tono más claro del degradado de marca, leído de la captura de la paleta */
+  --br-night: #01050a; /* casi negro: solo lo usa RONI espejo, para que el cambio se note */
+
+  /* Semánticos */
+  --color-bg: var(--br-deep-blue);
+  --color-surface: #10263a;
+  --color-surface-raised: #17324a;
+  --color-border: #26405a; /* divisores y bordes decorativos */
+  --color-control-border: #7b8c9d; /* bordes de campos y botones: contraste ≥ 3:1 (WCAG 1.4.11) */
+  --color-text: var(--br-white);
+  --color-text-muted: #aebbc8;
+  --color-primary: var(--br-accent);
+  --color-on-primary: var(--br-deep-blue);
+  --color-accent: var(--br-accent);
+  --color-on-accent: var(--br-deep-blue);
+  --color-focus: var(--br-accent);
+  --color-loss: var(--br-accent); /* cifras de pérdida y cifras héroe */
+  --gradient-brand: linear-gradient(145deg, var(--br-deep-blue) 0%, var(--br-indigo) 100%);
+
+  /* Ambiente: rejilla, brillos y relieve (decorativos, nunca llevan información) */
+  --color-grid: rgba(255, 255, 255, 0.06);
+  --color-glow-indigo: rgba(69, 86, 180, 0.5);
+  --color-glow-accent: rgba(200, 255, 0, 0.1);
+  --color-highlight: rgba(255, 255, 255, 0.07);
+  --color-glass: rgba(255, 255, 255, 0.035);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.32);
+  --shadow-sheet: 0 -20px 60px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 8px 28px rgba(200, 255, 0, 0.28);
+  --glow-accent: 0 0 36px rgba(200, 255, 0, 0.35);
+  --glow-dot: 0 0 10px rgba(200, 255, 0, 0.8);
+  --node-glow: drop-shadow(0 0 14px rgba(200, 255, 0, 0.55));
+
+  /* Red de contactos */
+  --color-net-center: var(--br-accent);
+  --color-net-1: #6e7ae6;
+  --color-net-2: #a9b2f2;
+  --color-net-3: #dfe2fa;
+  --color-net-3-outline: transparent;
+  --color-net-center-text: var(--br-deep-blue);
+  --color-net-1-text: var(--br-deep-blue);
+  --color-net-2-text: var(--br-deep-blue);
+  --color-net-3-text: var(--br-deep-blue);
+  --color-net-line: #3b5268;
+  --color-net-ring: #1d3348;
+  --color-overlay: rgba(3, 9, 15, 0.7);
+
+  /* Tarjeta «Mi RONI» (siempre oscura, también al exportarla como imagen) */
+  --color-card-from: var(--br-deep-blue);
+  --color-card-to: var(--br-indigo);
+  --color-card-text: var(--br-white);
+  --color-card-muted: #d6dbf2;
+  --color-card-accent: var(--br-accent);
+  --color-card-panel: var(--br-deep-blue); /* recuadro oscuro donde va la miniatura de la red */
+  --color-card-net-1: #6e7ae6;
+  --color-card-net-2: #a9b2f2;
+  --color-card-net-3: #dfe2fa;
+  --color-card-net-line: #4a5a86;
+
+  /* Tipografía */
+  --font-sans: 'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Espaciado (múltiplos de 4) y forma */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 280ms;
+}
+
+/*
+ * Tema de RONI espejo: «lo que desaparece». Fondo más profundo, brillo amarillo
+ * en lugar del índigo y rejilla apagada. Solo redefine tokens; los componentes no cambian.
+ */
+.theme-mirror {
+  --color-bg: var(--br-night);
+  --color-surface: #08131d;
+  --color-surface-raised: #0e1f2e;
+  --color-border: #1a2e41;
+  --color-control-border: #7b8c9d;
+  --color-grid: rgba(255, 255, 255, 0);
+  --color-glow-indigo: rgba(200, 255, 0, 0.16);
+  --color-glow-accent: rgba(200, 255, 0, 0.05);
+  --color-net-line: #34495d;
+  --color-net-ring: #11202e;
+}

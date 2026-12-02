@@ -1,0 +1,105 @@
+:root {
+  --deep-blue: #0a1a28;
+  --indigo: #4556b4;
+  --accent: #c8ff00;
+  --text: #ffffff;
+  --muted: #aebbc8;
+  --qr-size: min(17vw, 29vh);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--deep-blue);
+  color: var(--text);
+  font-family: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.idle { cursor: none; }
+
+.stage {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ---------- Video (3/4) ---------- */
+.video-pane {
+  background: #000;
+  min-width: 0;
+}
+
+.video-pane video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* cambia a cover si prefieres llenar el panel recortando los bordes */
+}
+
+/* ---------- QR (1/4) ---------- */
+.qr-pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 2vh;
+  padding: 2.5vh 1.5vw;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(69, 86, 180, 0.5), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 100% 4vh,
+    var(--deep-blue);
+  border-left: 2px solid rgba(200, 255, 0, 0.35);
+}
+
+.logo {
+  width: min(70%, 14vh * 2.23);
+  height: auto;
+  flex: none;
+}
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4vh;
+  text-align: center;
+  flex: none;
+}
+
+.qr-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4vh;
+  max-width: 100%;
+}
+
+.kicker {
+  font-size: clamp(11px, 1.55vh, 40px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.qr-card strong {
+  font-size: clamp(16px, 2.9vh, 70px);
+  font-weight: 800;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.qr-card img {
+  width: var(--qr-size);
+  height: var(--qr-size);
+  padding: 1.2vh;
+  background: #fff;
+  border-radius: 1.4vh;
+  image-rendering: pixelated; /* QR nítido aunque el PNG sea chico */
+  box-shadow: 0 0 0 3px var(--accent), 0 0 4vh rgba(200, 255, 0, 0.3);
+}

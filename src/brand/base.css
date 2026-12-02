@@ -1,0 +1,72 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--color-bg); }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.45;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambiente de marca: brillo índigo, brillo amarillo y rejilla que se desvanece hacia abajo. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% -8%, var(--color-glow-indigo), transparent 72%),
+    radial-gradient(45% 35% at 105% 38%, var(--color-glow-accent), transparent 70%),
+    linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+button, input, select { font: inherit; color: inherit; }
+
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background-color var(--dur-fast), border-color var(--dur-fast);
+}
+.button--accent { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+
+@media (hover: hover) {
+  .button:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--shadow-accent); }
+}
+.button:not(:disabled):active { transform: scale(0.98); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

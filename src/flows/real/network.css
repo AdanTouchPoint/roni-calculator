@@ -1,0 +1,94 @@
+.network { margin: 0; }
+.network svg { display: block; width: 100%; height: auto; max-height: 52dvh; }
+
+.network__ring { fill: none; stroke: var(--color-net-ring); stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; }
+.network__edge { stroke: var(--color-net-line); stroke-width: 1.5; }
+.network__center { fill: var(--color-net-center); filter: var(--node-glow); }
+
+.network__label { text-anchor: middle; dominant-baseline: central; font-family: var(--font-sans); font-weight: 800; pointer-events: none; }
+.network__label--center { fill: var(--color-net-center-text); }
+
+.network__node--g1 circle { fill: var(--color-net-1); }
+.network__node--g1 circle:not(.network__hit) { filter: drop-shadow(0 0 8px var(--color-glow-indigo)); }
+.network__node--g2 circle { fill: var(--color-net-2); }
+.network__node--g3 circle { fill: var(--color-net-3); stroke: var(--color-net-3-outline); stroke-width: 1.5; }
+.network__node--g1 .network__label { fill: var(--color-net-1-text); }
+.network__node--g2 .network__label { fill: var(--color-net-2-text); }
+.network__node--g3 .network__label { fill: var(--color-net-3-text); }
+
+/* RONI espejo: lo que no existiría y el contacto cortado */
+.network__node--removed circle { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.network__node--removed .network__label { fill: var(--color-text-muted); }
+.network__node--cut circle { fill: var(--color-surface); stroke: var(--color-loss); stroke-width: 4; stroke-dasharray: none; }
+.network__node--cut .network__label { fill: var(--color-text-muted); }
+.network__edge--removed { stroke-dasharray: 5 5; opacity: 0.7; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .network--fade .network__node { animation: network-fade 1.6s ease-in-out both; animation-delay: calc(var(--i, 0) * 0.18s + 0.4s); }
+  .network--fade .network__edge { animation: network-fade-edge 1.6s ease-in-out both; animation-delay: 0.6s; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .network--light .network__node { animation: network-light 0.9s ease-out both; animation-delay: calc(var(--i, 0) * 0.22s + 0.3s); }
+  .network--light .network__edge { animation: network-light 0.9s ease-out both; animation-delay: calc(var(--i, 0) * 0.22s); }
+}
+@keyframes network-light { from { opacity: 0.1; } to { opacity: 1; } }
+@keyframes network-fade { 0% { opacity: 1; } 100% { opacity: 0.12; } }
+@keyframes network-fade-edge { 0% { opacity: 1; } 100% { opacity: 0.15; } }
+
+.legend__dot--cut { border: 3px solid var(--color-loss); background: transparent; }
+.legend__dot--removed { border: 1.5px dashed var(--color-text-muted); background: transparent; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .network__node { animation: network-pop 0.35s ease-out both; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes network-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--color-text-muted); }
+.legend li { display: flex; align-items: center; gap: var(--space-2); }
+.legend__dot { width: 14px; height: 14px; border-radius: 50%; }
+.legend__dot--g1 { background: var(--color-net-1); }
+.legend__dot--g2 { background: var(--color-net-2); }
+.legend__dot--g3 { background: var(--color-net-3); }
+
+.business { display: flex; flex-direction: column; gap: var(--space-2); }
+.business__value { margin: 0; font-family: var(--font-mono); font-size: clamp(2.2rem, 11vw, 3rem); font-weight: 800; color: var(--color-primary); line-height: 1; }
+.business__meta { margin: 0; color: var(--color-text-muted); }
+
+.screen__footer--row { grid-template-columns: 1fr 1fr; }
+
+.sheet-backdrop { position: fixed; inset: 0; background: var(--color-overlay); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); z-index: 10; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; max-width: 560px; margin: 0 auto; max-height: 94dvh; overflow-y: auto; padding: var(--space-4) var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom)); background: var(--color-surface); border: 1px solid var(--color-border); border-bottom: 0; box-shadow: var(--shadow-sheet), inset 0 1px 0 var(--color-highlight); border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.sheet__handle { align-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--color-control-border); }
+.sheet__header { display: flex; align-items: center; justify-content: space-between; }
+.sheet__title { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+.sheet__close { min-width: var(--tap-min); min-height: var(--tap-min); border: 0; border-radius: 50%; background: none; font-size: 1.5rem; cursor: pointer; transition: background-color var(--dur-fast); }
+@media (hover: hover) { .sheet__close:hover { background: var(--color-surface-raised); } }
+.field__select { appearance: none; min-height: 54px; padding: 0 var(--space-4); border: 1.5px solid var(--color-control-border); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); font-size: 1.1rem; width: 100%; }
+.sheet__status { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-on-accent); font-weight: 600; }
+.summary__stack { display: flex; flex-direction: column; align-items: flex-end; }
+
+.sheet { gap: var(--space-3); }
+.sheet .summary { padding: var(--space-3) var(--space-4); }
+.sheet .summary__value { font-size: 1.15rem; white-space: nowrap; }
+.sheet__actions { position: sticky; bottom: calc(-1 * (var(--space-6) + env(safe-area-inset-bottom))); display: grid; gap: var(--space-3); margin: 0 calc(-1 * var(--space-6)); padding: var(--space-3) var(--space-6) var(--space-2); background: var(--color-surface); border-top: 1px solid var(--color-border); }
+
+.network__node--action { cursor: pointer; outline: none; }
+.network__node--action:focus-visible circle { stroke: var(--color-focus); stroke-width: 3; stroke-dasharray: none; }
+.network__node--action:hover circle { stroke: var(--color-primary); stroke-width: 2; stroke-dasharray: none; }
+
+.network__node--action .network__hit { fill: transparent; stroke: none; pointer-events: all; }
+
+/* Pulsos que viajan por las conexiones (ver NetworkPulses). Sin movimiento no se dibujan. */
+.network__pulse { display: none; fill: var(--color-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .network__pulse { display: inline; opacity: 0; filter: drop-shadow(0 0 6px var(--color-accent)); animation: network-pulse var(--dur, 3s) var(--delay, 0s) linear infinite; }
+}
+@keyframes network-pulse {
+  0% { transform: translate(0, 0); opacity: 0; }
+  6% { opacity: 1; }
+  54% { opacity: 1; }
+  60%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+
+/* Detrás de un aviso modal (la pantalla queda inerte) los pulsos no se ven: se detienen para no gastar GPU bajo el desenfoque */
+[inert] .network__pulse { animation: none; }

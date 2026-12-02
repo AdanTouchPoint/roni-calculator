@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint (incluye colores solo en tokens.css)
+        run: npm run lint
+      - name: Tipos
+        run: npm run typecheck
+      - name: Pruebas unitarias y de componentes (cifras de oro, contraste AA)
+        run: npm test
+      - name: Navegadores para E2E (Chromium y WebKit)
+        run: npx playwright install --with-deps chromium webkit
+      - name: E2E en móvil y tablet (recorridos, accesibilidad con axe, sin conexión)
+        run: npm run test:e2e
+      - name: Informe de E2E si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
